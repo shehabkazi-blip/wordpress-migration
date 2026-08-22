@@ -2,25 +2,8 @@ provider "aws" {
   region = "us-west-2" # Set region
 }
 
-# Reliable Ubuntu 22.04 LTS AMI Data Source for us-west-2
-data "aws_ami" "ubuntu" {
-  most_recent = true
-
-  filter {
-    name   = "name"
-    values = ["ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*"]
-  }
-
-  filter {
-    name   = "virtualization-type"
-    values = ["hvm"]
-  }
-
-  owners = ["099720109477"] # Canonical
-}
-
 resource "aws_instance" "wordpress_test_server" {
-  ami           = data.aws_ami.ubuntu.id
+  ami           = "ami-0efcece6bede3fd76" # Direct verified Ubuntu 22.04 LTS AMI ID for us-west-2
   instance_type = "t3.small"
 
   tags = {
