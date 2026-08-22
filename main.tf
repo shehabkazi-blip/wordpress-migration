@@ -2,8 +2,25 @@ provider "aws" {
   region = "us-west-2" # Set region
 }
 
+# Dynamic AMI data source for Ubuntu 24.04 LTS in us-west-2
+data "aws_ami" "ubuntu" {
+  most_recent = true
+
+  filter {
+    name   = "name"
+    values = ["ubuntu/images/hvm-ssd/ubuntu-noble-24.04-amd64-server-*"]
+  }
+
+  filter {
+    name   = "virtualization-type"
+    values = ["hvm"]
+  }
+
+  owners = ["099720109477"] # Canonical
+}
+
 resource "aws_instance" "wordpress_test_server" {
-  ami           = "ami-0cfe71bde1af2ce80" # us-west-2 er Ubuntu 24.04 LTS AMI ID
+  ami           = data.aws_ami.ubuntu.id # Automatically gets correct Ubuntu 24.04 AMI ID
   instance_type = "t3.small"
 
   tags = {
@@ -27,13 +44,6 @@ resource "aws_security_group" "allow_web" {
   ingress {
     from_port   = 80
     to_port     = 80
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  ingress {
-    from_port   = 8080
-    to_port     = 8080
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
