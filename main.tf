@@ -14,7 +14,7 @@ resource "aws_instance" "wordpress_test_server" {
 }
 
 resource "aws_security_group" "allow_web" {
-  name        = "allow_web_traffic"
+  name_prefix = "allow_web_traffic-" # Unique prefix to avoid duplicate name conflicts
   description = "Allow web traffic"
 
   ingress {
