@@ -16,11 +16,9 @@ jobs:
         shell: bash
 
     steps:
-      # 1. Checkout repository code
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      # 2. Setup AWS Credentials
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -28,33 +26,25 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: us-west-2
 
-      # 3. Setup Terraform CLI on GitHub Runner
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.8.0
 
-      # 4. Terraform Init with reconfigure to wipe old cache
       - name: Terraform Init
         run: terraform init -reconfigure
 
-      # 5. Terraform Format Check
       - name: Terraform Format Check
         run: terraform fmt -check
 
-      # 6. Terraform Validate
       - name: Terraform Validate
         run: terraform validate
 
-      # 7. Clean any stale plan files
-      - name: Clean Stale Plan
-        run: rm -f tfplan
-
-      # 8. Terraform Plan (Save clean plan)
+      # Direct plan without saving file cache
       - name: Terraform Plan
-        run: terraform plan -out=tfplan -input=false
+        run: terraform plan -input=false
 
-      # 9. Terraform Apply (Apply the fresh clean plan)
+      # Direct apply without using cached plan file
       - name: Terraform Apply
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        run: terraform apply -auto-approve tfplan
+        run: terraform apply -auto-approve -input=false
