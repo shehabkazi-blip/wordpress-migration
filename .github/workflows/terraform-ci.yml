@@ -33,11 +33,11 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: 1.8.0 # Apni je version use korchen
+          terraform_version: 1.8.0
 
-      # 4. Terraform Init (Automatically runs before validation/plan)
+      # 4. Terraform Init with reconfigure to clear cache
       - name: Terraform Init
-        run: terraform init
+        run: terraform init -reconfigure
 
       # 5. Terraform Format Check
       - name: Terraform Format Check
