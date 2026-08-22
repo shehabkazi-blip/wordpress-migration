@@ -1,5 +1,5 @@
 provider "aws" {
-  region = "us-west-2" # Sothik region
+  region = "us-west-2" # Set region
 }
 
 resource "aws_instance" "wordpress_test_server" {
