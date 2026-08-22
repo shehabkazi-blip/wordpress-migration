@@ -1,16 +1,15 @@
 provider "aws" {
-  region = "us-east-1" # Apnar prefered region ekhane change korte paren
+  region = "us-west-2" # Sothik region
 }
 
 resource "aws_instance" "wordpress_test_server" {
-  ami           = "ami-0453ec754f44f9a4a" # Ubuntu 24.04 LTS (us-east-1 region er jonno)
+  ami           = "ami-0cfe71bde1af2ce80" # us-west-2 er Ubuntu 24.04 LTS AMI ID
   instance_type = "t3.small"
 
   tags = {
     Name = "WordPress-Docker-Test"
   }
 
-  # Security Group (Port 22, 80, 8080 open rakhar jonno)
   vpc_security_group_ids = [aws_security_group.allow_web.id]
 }
 
