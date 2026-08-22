@@ -2,25 +2,8 @@ provider "aws" {
   region = "us-west-2"
 }
 
-# Updated and fixed search criteria for Ubuntu 24.04 LTS in us-west-2
-data "aws_ami" "ubuntu" {
-  most_recent = true
-
-  filter {
-    name   = "name"
-    values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"]
-  }
-
-  filter {
-    name   = "virtualization-type"
-    values = ["hvm"]
-  }
-
-  owners = ["099720109477"] # Canonical
-}
-
 resource "aws_instance" "wordpress_test_server" {
-  ami           = data.aws_ami.ubuntu.id
+  ami           = "ami-0efcece6bede3fd76"
   instance_type = "t3.small"
 
   tags = {
