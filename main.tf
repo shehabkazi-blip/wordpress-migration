@@ -2,7 +2,7 @@ provider "aws" {
   region = "us-west-2"
 }
 
-# 100% Working Official Ubuntu 22.04 LTS Data Source for us-west-2
+# Automatically fetch the latest valid Ubuntu 22.04 LTS AMI for us-west-2
 data "aws_ami" "ubuntu" {
   most_recent = true
 
@@ -20,7 +20,7 @@ data "aws_ami" "ubuntu" {
 }
 
 resource "aws_instance" "wordpress_test_server" {
-  ami           = data.aws_ami.ubuntu.id
+  ami           = data.aws_ami.ubuntu.id # Uses the dynamic valid AMI ID
   instance_type = "t3.small"
 
   tags = {
