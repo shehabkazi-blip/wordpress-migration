@@ -8,7 +8,7 @@ data "aws_ssm_parameter" "ubuntu" {
 }
 
 resource "aws_instance" "wordpress_test_server" {
-  ami           = data.aws_ssm_parameter.ubuntu.value # Uses the fetched SSM parameter value
+  ami           = data.aws_ssm_parameter.ubuntu.value
   instance_type = "t3.small"
 
   tags = {
@@ -19,7 +19,7 @@ resource "aws_instance" "wordpress_test_server" {
 }
 
 resource "aws_security_group" "allow_web" {
-  name_prefix = "allow_web_traffic-" # Unique prefix to avoid duplicate name conflicts
+  name_prefix = "allow_web_traffic-"
   description = "Allow web traffic"
 
   ingress {
