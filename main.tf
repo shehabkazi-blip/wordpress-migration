@@ -18,13 +18,13 @@ data "aws_ami" "ubuntu" {
   owners = ["099720109477"]
 }
 
-# Resource with your key_name added
+# Resource with your correct key pair name
 resource "aws_instance" "my_wordpress_server" {
   ami           = data.aws_ami.ubuntu.id
   instance_type = "t3.small"
   
-  # Apnar toiri kora key-er nam ekhane add kore dewa holo
-  key_name      = "wordpress-key"
+  # Apnar toiri kora sothik key pair name ekhane dewa holo
+  key_name      = "WordPress-Docker-Test-New"
 
   tags = {
     Name = "WordPress-Docker-Test-New"
