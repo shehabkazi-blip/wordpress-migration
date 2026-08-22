@@ -2,8 +2,13 @@ provider "aws" {
   region = "us-west-2" # Set region
 }
 
+# Fetch latest Ubuntu 24.04 AMI ID automatically from AWS SSM Parameter Store
+data "aws_ssm_parameter" "ubuntu" {
+  name = "/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id"
+}
+
 resource "aws_instance" "wordpress_test_server" {
-  ami           = "ami-07d9cf9fe14b18970" # Stable Ubuntu 24.04 LTS AMI ID for us-west-2
+  ami           = data.aws_ssm_parameter.ubuntu.value # Uses the fetched SSM parameter value
   instance_type = "t3.small"
 
   tags = {
