@@ -11,7 +11,6 @@ jobs:
     name: "Terraform Deploy"
     runs-on: ubuntu-latest
     
-    # Use Bash as shell
     defaults:
       run:
         shell: bash
@@ -35,7 +34,7 @@ jobs:
         with:
           terraform_version: 1.8.0
 
-      # 4. Terraform Init with reconfigure to clear cache
+      # 4. Terraform Init with reconfigure to wipe old cache
       - name: Terraform Init
         run: terraform init -reconfigure
 
@@ -47,11 +46,15 @@ jobs:
       - name: Terraform Validate
         run: terraform validate
 
-      # 7. Terraform Plan (Preview changes)
-      - name: Terraform Plan
-        run: terraform plan -input=false
+      # 7. Clean any stale plan files
+      - name: Clean Stale Plan
+        run: rm -f tfplan
 
-      # 8. Terraform Apply (Only runs on push to main branch)
+      # 8. Terraform Plan (Save clean plan)
+      - name: Terraform Plan
+        run: terraform plan -out=tfplan -input=false
+
+      # 9. Terraform Apply (Apply the fresh clean plan)
       - name: Terraform Apply
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        run: terraform apply -auto-approve -input=false
+        run: terraform apply -auto-approve tfplan
