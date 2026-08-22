@@ -23,8 +23,8 @@ resource "aws_instance" "my_wordpress_server" {
   ami           = data.aws_ami.ubuntu.id
   instance_type = "t3.small"
 
-  tags = {
-    Name = "WordPress-Docker-Test"
+ tags = {
+    Name = "WordPress-Docker-Test-New"  # Ekhan-e '-New' jog kore din
   }
 
   vpc_security_group_ids = [aws_security_group.allow_web.id]
