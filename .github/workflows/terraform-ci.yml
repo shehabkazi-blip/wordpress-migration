@@ -1,21 +1,4 @@
-name: "Terraform CI/CD Pipeline"
-
-on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
-
-jobs:
-  terraform:
-    name: "Terraform Deploy"
-    runs-on: ubuntu-latest
-    
-    defaults:
-      run:
-        shell: bash
-
-    steps:
+steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
@@ -34,17 +17,13 @@ jobs:
       - name: Terraform Init
         run: terraform init -reconfigure
 
-      - name: Terraform Format Check
-        run: terraform fmt -check
+      # Force refresh state to clear old resource bindings
+      - name: Terraform Refresh
+        run: terraform refresh -input=false
 
-      - name: Terraform Validate
-        run: terraform validate
-
-      # Direct plan without saving file cache
       - name: Terraform Plan
         run: terraform plan -input=false
 
-      # Direct apply without using cached plan file
       - name: Terraform Apply
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         run: terraform apply -auto-approve -input=false

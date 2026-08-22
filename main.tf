@@ -2,7 +2,6 @@ provider "aws" {
   region = "us-west-2"
 }
 
-# Automatically fetch the latest valid Ubuntu 22.04 LTS AMI for us-west-2
 data "aws_ami" "ubuntu" {
   most_recent = true
 
@@ -16,11 +15,12 @@ data "aws_ami" "ubuntu" {
     values = ["hvm"]
   }
 
-  owners = ["099720109477"] # Canonical Official Owner ID
+  owners = ["099720109477"]
 }
 
-resource "aws_instance" "wordpress_test_server" {
-  ami           = data.aws_ami.ubuntu.id # Uses the dynamic valid AMI ID
+# Resource name changed to force fresh creation and bypass old state cache
+resource "aws_instance" "my_wordpress_server" {
+  ami           = data.aws_ami.ubuntu.id
   instance_type = "t3.small"
 
   tags = {
@@ -57,5 +57,5 @@ resource "aws_security_group" "allow_web" {
 }
 
 output "instance_public_ip" {
-  value = aws_instance.wordpress_test_server.public_ip
+  value = aws_instance.my_wordpress_server.public_ip
 }
